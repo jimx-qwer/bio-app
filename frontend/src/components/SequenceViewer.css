@@ -1,0 +1,204 @@
+/* ============================================================
+   SequenceViewer Styles
+   Redesigning the standard text aligner into an interactive 
+   DNA sequence alignment track viewer (Genome Browser style)
+   ============================================================ */
+
+.seq-viewer {
+  background: var(--color-neutral-900);
+  color: #fff;
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-lg);
+  font-family: var(--font-family);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.seq-viewer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-5);
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.seq-viewer-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.5px;
+  color: #cbd5e0;
+}
+
+.seq-viewer-stats {
+  display: flex;
+  gap: var(--space-4);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-neutral-400);
+}
+
+.seq-viewer-stats span {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ============================================================
+   Graphical Alignment Track
+   ============================================================ */
+
+.alignment-track-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  overflow-x: auto;
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.alignment-track-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.alignment-track-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-full);
+}
+
+.alignment-grid {
+  display: flex;
+  gap: 4px;
+  padding: var(--space-3) var(--space-2);
+  position: relative;
+  min-width: max-content;
+}
+
+.alignment-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 32px;
+  position: relative;
+  transition: transform 0.2s ease, background 0.2s ease;
+  border-radius: var(--radius-md);
+  padding: 4px 0;
+}
+
+.alignment-column:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+/* Coordinate Ticks */
+.tick-number {
+  font-size: 9px;
+  font-family: 'Courier New', monospace;
+  color: rgba(255, 255, 255, 0.3);
+  margin-bottom: var(--space-2);
+  height: 12px;
+}
+
+/* Colored base pills */
+.nt-pill {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  font-family: 'Courier New', monospace;
+  color: #fff;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Nucleotide-specific palette */
+.nt-pill.A { background: #3182ce; stroke: #4299e1; } /* Blue */
+.nt-pill.T { background: #805ad5; stroke: #9f7aea; } /* Purple */
+.nt-pill.C { background: #dd6b20; stroke: #f6ad55; } /* Orange */
+.nt-pill.G { background: #38a169; stroke: #48bb78; } /* Green */
+.nt-pill.gap { 
+  background: transparent; 
+  border: 1.5px dashed rgba(255, 255, 255, 0.2); 
+  color: rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+}
+
+/* Connection Bridges */
+.bridge-line {
+  width: 2px;
+  height: 24px;
+  margin: 4px 0;
+  background: rgba(255, 255, 255, 0.1);
+  transition: all 0.2s ease;
+}
+
+/* Match, Mismatch, Gap Bridges */
+.alignment-column.match .bridge-line {
+  background: var(--color-success-400);
+  opacity: 0.8;
+  box-shadow: 0 0 4px rgba(72, 187, 120, 0.4);
+}
+
+.alignment-column.mismatch .bridge-line {
+  background: var(--color-error-500);
+  box-shadow: 0 0 6px rgba(229, 62, 62, 0.6);
+  width: 3px;
+}
+
+.alignment-column.gap .bridge-line {
+  background: transparent;
+  border-left: 2px dotted rgba(255, 255, 255, 0.15);
+}
+
+/* Hover highlights */
+.alignment-column:hover .nt-pill {
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.alignment-column.mismatch:hover .nt-pill {
+  animation: shake 0.3s ease infinite;
+}
+
+/* Color Legend */
+.seq-legend {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 11px;
+  color: var(--color-neutral-400);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+}
+
+.legend-dot.A { background: #3182ce; }
+.legend-dot.T { background: #805ad5; }
+.legend-dot.C { background: #dd6b20; }
+.legend-dot.G { background: #38a169; }
+.legend-dot.gap { border: 1px dashed rgba(255, 255, 255, 0.4); }
+.legend-dot.match { background: var(--color-success-400); }
+.legend-dot.mismatch { background: var(--color-error-500); }

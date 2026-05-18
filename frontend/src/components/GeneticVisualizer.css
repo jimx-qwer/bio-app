@@ -1,0 +1,475 @@
+/* ============================================================
+   GeneticVisualizer styles
+   Academic design system extension for interactive bioinformatics widgets
+   ============================================================ */
+
+.visualizer-card {
+  background: #fff;
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.vis-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-800);
+  margin-bottom: 4px;
+}
+
+.vis-desc {
+  font-size: var(--font-size-xs);
+  color: var(--color-neutral-500);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-4);
+}
+
+/* ============================================================
+   1. Sickle Cell (HBB) DNA Helix Styles
+   ============================================================ */
+
+.helix-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: var(--color-neutral-900);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  overflow: hidden;
+  height: 330px;
+  position: relative;
+}
+
+.dna-svg {
+  width: 100%;
+  max-width: 320px;
+  height: 100%;
+  cursor: grab;
+}
+
+.dna-svg:active {
+  cursor: grabbing;
+}
+
+/* 3D control overlay buttons */
+.helix-controls-overlay {
+  position: absolute;
+  bottom: var(--space-3);
+  right: var(--space-3);
+  display: flex;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 4px;
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 10;
+}
+
+.helix-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.helix-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.helix-btn.active {
+  color: var(--color-primary-400);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.drag-instruction-overlay {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.backbone {
+  stroke: rgba(255, 255, 255, 0.15);
+  stroke-width: 4;
+  fill: none;
+}
+
+.rung {
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 2.5;
+  stroke-dasharray: 2, 2;
+  transition: stroke var(--transition-normal);
+}
+
+.bead {
+  stroke-width: 2.5;
+  transition: transform var(--transition-fast), fill var(--transition-normal);
+}
+
+.bead-left {
+  fill: #3182ce;
+  stroke: #4299e1;
+}
+
+.bead-right {
+  fill: #805ad5;
+  stroke: #9f7aea;
+}
+
+.bead-text {
+  fill: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: 'Courier New', Courier, monospace;
+  text-anchor: middle;
+  cursor: default;
+}
+
+.hydrogen-bond {
+  fill: rgba(255, 255, 255, 0.4);
+}
+
+.codon-label {
+  fill: rgba(255, 255, 255, 0.4);
+  font-size: 9px;
+  font-weight: 600;
+  font-family: var(--font-family);
+}
+
+/* Base pair states */
+.base-pair.highlight .bead-left {
+  fill: #2b6cb0;
+  stroke: #3182ce;
+  filter: drop-shadow(0 0 6px rgba(49, 130, 206, 0.5));
+}
+
+.base-pair.mutant .rung {
+  stroke: var(--color-error-400);
+  stroke-width: 3;
+  stroke-dasharray: none;
+}
+
+.base-pair.mutant .bead-left {
+  fill: #e53e3e;
+  stroke: #fc8181;
+  filter: drop-shadow(0 0 8px rgba(229, 62, 62, 0.6));
+  animation: pulse-red 2s infinite ease-in-out;
+}
+
+.base-pair.mutant .bead-right {
+  fill: #dd6b20;
+  stroke: #f6ad55;
+  filter: drop-shadow(0 0 8px rgba(221, 107, 32, 0.6));
+}
+
+.base-pair.mutant .hydrogen-bond {
+  fill: var(--color-error-500);
+  animation: scale-up 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse-red {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes scale-up {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.4); opacity: 1; }
+}
+
+
+/* ============================================================
+   2. Cystic Fibrosis Cellular Traffic Styles
+   ============================================================ */
+
+.traffic-container {
+  background: var(--color-neutral-50);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 330px;
+}
+
+.membrane-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.membrane-bar {
+  fill: #edf2f7;
+  stroke: #cbd5e0;
+  stroke-width: 1.5;
+}
+
+.membrane-label {
+  font-size: 10px;
+  font-weight: var(--font-weight-semibold);
+  fill: var(--color-neutral-400);
+}
+
+.er-boundary {
+  stroke: #cbd5e0;
+  stroke-width: 2;
+  fill: none;
+  stroke-dasharray: 4, 4;
+}
+
+.protein-core {
+  stroke-width: 3;
+  transition: transform 0.3s ease;
+}
+
+.protein-core.success {
+  fill: var(--color-success-500);
+  stroke: #68d391;
+  filter: drop-shadow(0 0 6px rgba(72, 187, 120, 0.4));
+}
+
+.protein-core.error {
+  fill: var(--color-error-500);
+  stroke: #fc8181;
+  filter: drop-shadow(0 0 6px rgba(229, 62, 62, 0.4));
+  animation: shake 0.5s infinite ease-in-out;
+}
+
+.protein-tag {
+  font-size: 9px;
+  font-weight: 600;
+  fill: var(--color-neutral-600);
+  text-anchor: middle;
+}
+
+.traffic-arrow {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.traffic-arrow.success {
+  stroke: var(--color-success-400);
+}
+
+.traffic-arrow.error {
+  stroke: var(--color-error-400);
+}
+
+.proteasome-body {
+  fill: #4a5568;
+  stroke: #2d3748;
+  stroke-width: 2;
+}
+
+.proteasome-text {
+  fill: #fff;
+  font-size: 9px;
+  font-weight: var(--font-weight-semibold);
+  text-anchor: middle;
+}
+
+.proteasome-subtext {
+  fill: #cbd5e0;
+  font-size: 8px;
+  text-anchor: middle;
+}
+
+.debris {
+  fill: #cbd5e0;
+  opacity: 0.6;
+  animation: float-debris 3s infinite linear;
+}
+
+.membrane-status {
+  stroke-width: 2.5;
+}
+
+.membrane-status.error {
+  fill: var(--color-error-100);
+  stroke: var(--color-error-500);
+}
+
+.status-desc {
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+}
+
+.status-desc.success { fill: var(--color-success-700); }
+.status-desc.error { fill: var(--color-error-700); }
+
+.channel-block {
+  fill: var(--color-success-500);
+  stroke: #48bb78;
+  stroke-width: 2;
+}
+
+.channel-pore {
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 3;
+}
+
+.cl-ion {
+  fill: #4299e1;
+  stroke: #3182ce;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 4px rgba(66, 153, 225, 0.5));
+  animation: flow-ion 2s infinite linear;
+}
+
+@keyframes flow-ion {
+  0% { transform: translateY(40px); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-40px); opacity: 0; }
+}
+
+@keyframes float-debris {
+  0% { transform: translateY(0) scale(1); opacity: 0.8; }
+  100% { transform: translateY(-20px) scale(0.6); opacity: 0; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-1.5px, 1.5px); }
+  75% { transform: translate(1.5px, -1.5px); }
+}
+
+
+/* ============================================================
+   3. Huntington Polyglutamine Bead Chain Styles
+   ============================================================ */
+
+.polyq-container {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-neutral-50);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  height: 330px;
+}
+
+.polyq-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.polyq-count {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.polyq-badge {
+  padding: 4px var(--space-3);
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+}
+
+.polyq-badge.success { background: var(--color-success-100); color: var(--color-success-700); }
+.polyq-badge.warning { background: var(--color-warning-100); color: var(--color-warning-700); }
+.polyq-badge.error { background: var(--color-error-100); color: var(--color-error-700); }
+
+.bead-chain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 160px;
+  overflow-y: auto;
+  padding: var(--space-2);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-md);
+  background: #fff;
+  align-content: flex-start;
+}
+
+.glutamine-bead {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: #fff;
+  animation: bead-pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  opacity: 0;
+}
+
+.glutamine-bead.bead-normal {
+  background: var(--color-success-500);
+  box-shadow: 0 2px 4px rgba(72, 187, 120, 0.25);
+}
+
+.glutamine-bead.bead-intermediate {
+  background: var(--color-warning-500);
+  box-shadow: 0 2px 4px rgba(221, 107, 32, 0.25);
+}
+
+.glutamine-bead.bead-patological {
+  background: var(--color-error-500);
+  box-shadow: 0 2px 4px rgba(229, 62, 62, 0.25);
+  animation: bead-pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, bead-shake 1.5s infinite linear;
+}
+
+.glutamine-bead.extra {
+  background: var(--color-neutral-600);
+  font-size: 9px;
+  opacity: 1;
+}
+
+.aggregation-warning {
+  margin-top: auto;
+  font-size: 11px;
+  padding: var(--space-3);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+@keyframes bead-pop {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes bead-shake {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  25% { transform: translate(0.5px, 0.5px) rotate(1deg); }
+  75% { transform: translate(-0.5px, -0.5px) rotate(-1deg); }
+}
+
+
+/* ============================================================
+   Responsive integration
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .helix-container,
+  .traffic-container,
+  .polyq-container {
+    height: 280px;
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "bioseq-edu-control-center",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Centro de control de comandos para la plataforma BioSeq Edu",
+  "scripts": {
+    "dev": "npm run dev --prefix frontend",
+    "backend": "python backend/app.py",
+    "start": "npx -y concurrently --kill-others \"npm run dev --prefix frontend\" \"python backend/app.py\"",
+    "build": "npm run build --prefix frontend"
+  }
+}
